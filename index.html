@@ -467,12 +467,12 @@ const MENU=[
    ["Gentleman's pedicure",'Express or full, with or without gel','$100 – $140'],
    ['Little Princess','Up to age 11 · mani $30 · pedi $40','$30 – $60']]}
 ];
-/* Seasonal drinks — swap every season. Fall: "Pixie Fall Drinks · Cozy Season Is Here" (PNL Main Menu copy.pdf). */
-const SEASON='Fall · Cozy season is here';
+/* Seasonal drinks — swap every season. Winter: "Pixie Winter Drinks · Holiday Season Menu" (Dec 2026). */
+const SEASON='Winter · Holiday season';
 const SIGNATURE=[
- ['Maple Cinnamon Latte','Espresso, milk, maple syrup, cinnamon','A warm, cozy latte with maple syrup and cinnamon.',false],
- ['Autumn Bellini','Champagne, pear nectar, caramel drizzle','A delicate pear Bellini with a soft touch of caramel.',true],
- ['Spiced Apple Wine','White wine, apple cider, cinnamon, fresh apple','A light and cozy fall wine cocktail with warm apple and cinnamon notes.',true]
+ ['Gingerbread Dream Latte','Espresso, milk, gingerbread syrup, whipped cream, cinnamon','A cozy holiday latte with warm gingerbread spices and a sweet creamy finish.',false],
+ ['Winter Sparkle','Champagne, white cranberry juice, rosemary, fresh cranberries','A festive sparkling cocktail with delicate cranberry notes and a refreshing winter finish.',true],
+ ['Cozy Christmas Wine','Red wine, orange, cinnamon, cloves, honey','A warm and cozy winter wine with citrus, cinnamon and festive spices.',true]
 ];
 /* Complimentary extras: a third field limits an item to one location (foot massager: Seattle only for now). */
 /* Everyday menu (PNL Main Menu.pdf) */
@@ -811,7 +811,7 @@ view.addEventListener('click',e=>{
   if(b.dataset.lxf){lxFam=b.dataset.lxf;press('lxf',b);$('#lxGrid').innerHTML=lxCards();return;}
   if(b.id==='shadeBtn'){sent('Luxio shades: '+pick.shades.join(', '),'shade');pick.shades=[];setTimeout(()=>go('home'),900);return;}
 });
-const COFFEE=new Set([...DRINKS[0][1],'Maple Cinnamon Latte']);
+const COFFEE=new Set([...DRINKS[0][1],'Gingerbread Dream Latte']);
 function isCoffee(d){return COFFEE.has(d);}
 function updOrder(){const o=$('#orderDrink');const n=(pick.drink?1:0)+pick.snacks.length;o.disabled=!n;o.textContent=!n?'Choose a drink':'Order '+(pick.drink||'snacks')+(pick.drink&&pick.snacks.length?' + snacks':'');}
 function updBook(){const b=$('#bookBtn');if(pick.bday&&pick.btime){b.disabled=false;b.textContent='Request '+new Date(pick.bday).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+', '+pick.btime.toLowerCase();}}
